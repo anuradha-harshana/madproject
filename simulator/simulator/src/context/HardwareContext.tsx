@@ -64,15 +64,8 @@ export const HardwareProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const pulseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showToast = useCallback((message: string, type: ToastItem['type'] = 'info') => {
-    const id = `toast-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
-    const newToast: ToastItem = {
-      id,
-      message,
-      type,
-      timestamp: new Date().toLocaleTimeString(),
-    };
-    setToasts((prev) => [newToast, ...prev.slice(0, 4)]);
+  const showToast = useCallback((_message: string, _type: ToastItem['type'] = 'info') => {
+    // Disabled toast popups per user request to keep UI silent on button actions
   }, []);
 
   const dismissToast = useCallback((id: string) => {
